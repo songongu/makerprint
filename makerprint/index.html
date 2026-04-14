@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MakerPrint — Profesjonalny Druk 3D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===== NAWIGACJA ===== -->
+<nav>
+  <div class="logo">Maker<span>Print</span></div>
+  <div class="nav-badge">DRUK 3D / WARSZAWA</div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-eyebrow">Profesjonalny druk 3D na zamówienie</div>
+  <h1>Wyślij model.<br><em>Odbierz wydruk.</em></h1>
+  <p class="hero-sub">Wgraj plik STL lub OBJ, skonfiguruj parametry i w kilka sekund otrzymaj wycenę. Realizacja 3–5 dni roboczych.</p>
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-num">48h</span>
+      <span class="stat-label">ekspresowa realizacja</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">0.1mm</span>
+      <span class="stat-label">precyzja wydruku</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">2</span>
+      <span class="stat-label">materiały do wyboru</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== KONFIGURACJA ZAMÓWIENIA ===== -->
+<section class="app-section">
+  <div class="section-label">Konfiguracja zamówienia</div>
+  <div class="app-grid">
+
+    <!-- LEWA KOLUMNA -->
+    <div>
+
+      <!-- Krok 01: Upload modelu -->
+      <div class="upload-card" id="uploadCard">
+        <div class="card-header">
+          <span class="card-title">Model 3D</span>
+          <span class="card-step">KROK 01</span>
+        </div>
+        <div class="upload-zone" id="uploadZone">
+          <svg class="upload-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="22" width="48" height="34" rx="5" stroke="#ff6b2b" stroke-width="2"/>
+            <path d="M32 10v32M32 10L22 20M32 10L42 20" stroke="#ff6b2b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <p class="upload-title">Przeciągnij plik tutaj</p>
+          <p class="upload-sub">lub <span>kliknij aby wybrać</span><br>.STL &middot; .OBJ &middot; .3MF &nbsp;&mdash;&nbsp; max. 100MB</p>
+          <input type="file" id="fileInput" accept=".stl,.obj,.3mf">
+        </div>
+        <div class="file-info" id="fileInfo">
+          <div class="file-row">
+            <div class="file-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z" stroke="#ff6b2b" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M14 2v6h6M8 13h8M8 17h5" stroke="#ff6b2b" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <div class="file-name" id="fileName">model.stl</div>
+              <div class="file-size" id="fileSize">2.4 MB</div>
+            </div>
+            <button class="remove-btn" onclick="removeFile()">&#215;</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Krok 02: Parametry druku -->
+      <div class="upload-card">
+        <div class="card-header">
+          <span class="card-title">Parametry druku</span>
+          <span class="card-step">KROK 02</span>
+        </div>
+        <div class="config-section">
+
+          <div>
+            <span class="config-label">Materiał</span>
+            <div class="option-group">
+              <button class="option-btn active" data-val="PLA"  onclick="selectOption(this,'material')">PLA</button>
+              <button class="option-btn"        data-val="PETG" onclick="selectOption(this,'material')">PETG</button>
+            </div>
+          </div>
+
+          <div>
+            <span class="config-label">Jakość warstwy</span>
+            <div class="option-group">
+              <button class="option-btn"        data-val="draft"    onclick="selectOption(this,'quality')">Draft &middot; 0.3mm</button>
+              <button class="option-btn active" data-val="standard" onclick="selectOption(this,'quality')">Standard &middot; 0.2mm</button>
+              <button class="option-btn"        data-val="fine"     onclick="selectOption(this,'quality')">Fine &middot; 0.1mm</button>
+            </div>
+          </div>
+
+          <div>
+            <span class="config-label">
+              Wypełnienie: <span class="infill-val" id="infillVal">20%</span>
+            </span>
+            <div class="slider-wrap">
+              <input type="range" min="10" max="100" step="5" value="20" id="infillSlider" oninput="updateInfill(this.value)">
+            </div>
+          </div>
+
+          <div>
+            <span class="config-label">Kolor filamentu</span>
+            <div class="option-group">
+              <button class="option-btn active" data-val="black"  onclick="selectOption(this,'color')">&#11035; Czarny</button>
+              <button class="option-btn"        data-val="white"  onclick="selectOption(this,'color')">&#11036; Biały</button>
+              <button class="option-btn"        data-val="gray"   onclick="selectOption(this,'color')">&#9726; Szary</button>
+              <button class="option-btn"        data-val="orange" onclick="selectOption(this,'color')">&#9632; Pomarańczowy</button>
+            </div>
+          </div>
+
+          <div>
+            <span class="config-label">Ilość sztuk</span>
+            <div class="option-group">
+              <button class="option-btn active" data-val="1"  onclick="selectOption(this,'qty')">1 szt.</button>
+              <button class="option-btn"        data-val="2"  onclick="selectOption(this,'qty')">2 szt.</button>
+              <button class="option-btn"        data-val="5"  onclick="selectOption(this,'qty')">5 szt.</button>
+              <button class="option-btn"        data-val="10" onclick="selectOption(this,'qty')">10 szt.</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- PRAWA KOLUMNA: Wycena (Krok 03) -->
+    <div class="price-card">
+      <div class="card-header">
+        <span class="card-title">Wycena</span>
+        <span class="card-step">KROK 03</span>
+      </div>
+
+      <!-- Stan pusty — przed wgraniem pliku -->
+      <div class="price-placeholder" id="pricePlaceholder">
+        <div class="price-placeholder-icon">&#128208;</div>
+        <p class="price-placeholder-text">Wgraj plik 3D,<br>aby otrzymać wycenę</p>
+      </div>
+
+      <!-- Stan aktywny — po wgraniu pliku -->
+      <div class="price-content" id="priceContent">
+        <div class="price-main">
+          <div class="price-section-label">Łączna cena</div>
+          <div class="price-amount">
+            <span class="currency">zł</span><span id="priceVal">--</span>
+          </div>
+          <div class="price-note">brutto z VAT &middot; wysyłka w cenie</div>
+        </div>
+        <div class="price-breakdown">
+          <div class="breakdown-row">
+            <span class="breakdown-label">Materiał</span>
+            <span class="breakdown-val" id="bdMaterial">PLA</span>
+          </div>
+          <div class="breakdown-row">
+            <span class="breakdown-label">Jakość</span>
+            <span class="breakdown-val" id="bdQuality">Standard · 0.2mm</span>
+          </div>
+          <div class="breakdown-row">
+            <span class="breakdown-label">Wypełnienie</span>
+            <span class="breakdown-val" id="bdInfill">20%</span>
+          </div>
+          <div class="breakdown-row">
+            <span class="breakdown-label">Ilość</span>
+            <span class="breakdown-val" id="bdQty">1 szt.</span>
+          </div>
+          <div class="breakdown-row breakdown-row--total">
+            <span class="breakdown-label">Czas realizacji</span>
+            <span class="breakdown-val breakdown-val--green" id="bdTime">3–5 dni</span>
+          </div>
+        </div>
+        <div class="delivery-info">
+          <div class="delivery-dot"></div>
+          <div class="delivery-text">Status: <strong>przyjmujemy zamówienia</strong></div>
+        </div>
+        <div class="order-form">
+          <input type="text"  class="form-input" id="orderName"  placeholder="Imię i nazwisko">
+          <input type="email" class="form-input" id="orderEmail" placeholder="Adres email">
+          <input type="tel"   class="form-input" id="orderPhone" placeholder="Numer telefonu (opcjonalnie)">
+          <textarea class="form-input" id="orderNotes" placeholder="Uwagi do zamówienia..." rows="3"></textarea>
+          <button class="order-btn" id="orderBtn" onclick="submitOrder()" disabled>
+            Wgraj plik, aby zamówić
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== JAK TO DZIAŁA ===== -->
+<section class="how-section">
+  <div class="section-label">Jak to działa</div>
+  <div class="steps-grid">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-accent"></div>
+      <div class="step-title">Wgraj model</div>
+      <p class="step-desc">Przeciągnij plik .STL, .OBJ lub .3MF. Obsługujemy wszystkie popularne formaty eksportowane z programów CAD i slicer-ów.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-accent"></div>
+      <div class="step-title">Skonfiguruj</div>
+      <p class="step-desc">Wybierz materiał, jakość warstwy i wypełnienie. Cena aktualizuje się natychmiastowo przy każdej zmianie parametru.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-accent"></div>
+      <div class="step-title">Zamów</div>
+      <p class="step-desc">Wypełnij dane kontaktowe i zatwierdź zamówienie. Potwierdzenie przychodzi na email, a my kontaktujemy się przed realizacją.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-accent"></div>
+      <div class="step-title">Odbierz</div>
+      <p class="step-desc">Gotowy wydruk trafia do Ciebie kurierem w 3–5 dni roboczych. Ekspresowa realizacja 48h na zapytanie.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DOSTĘPNE MATERIAŁY ===== -->
+<section class="materials-section">
+  <div class="section-label">Dostępne materiały</div>
+  <div class="materials-grid">
+    <div class="material-card">
+      <div class="material-name">PLA</div>
+      <div class="material-full">Polylactic Acid</div>
+      <div class="material-tags">
+        <span class="tag green">Biodegradowalny</span>
+        <span class="tag">Wysoka jakość pow.</span>
+        <span class="tag">Modele dekoracyjne</span>
+        <span class="tag">Prototypy</span>
+      </div>
+      <p class="material-desc">Najpopularniejszy filament do druku 3D. Doskonała jakość powierzchni, szeroka paleta kolorów, bezpieczny i biodegradowalny. Idealny do figurek, modeli architektonicznych i prototypów. Temperatura mięknienia ok. 60&deg;C.</p>
+    </div>
+    <div class="material-card">
+      <div class="material-name">PETG</div>
+      <div class="material-full">Polyethylene Terephthalate Glycol</div>
+      <div class="material-tags">
+        <span class="tag green">Wytrzymały</span>
+        <span class="tag">Odporny na temp. 80°C</span>
+        <span class="tag">Części mechaniczne</span>
+        <span class="tag">Zewnętrzne</span>
+      </div>
+      <p class="material-desc">Łączy wytrzymałość mechaniczną z elastycznością. Odporny na wilgoć, wiele chemikaliów i temperaturę do 80&deg;C. Polecany do uchwytów, elementów konstrukcyjnych, klamer i zastosowań na zewnątrz.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-logo">Maker<span>Print</span></div>
+  <div class="footer-copy">&copy; 2025 MakerPrint &middot; kontakt@makerprint.pl</div>
+</footer>
+
+<!-- ===== OVERLAY SUKCESU ===== -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-box">
+    <div class="success-icon">&#10003;</div>
+    <h2 class="success-title">Zamówienie złożone!</h2>
+    <p class="success-sub">Potwierdzenie wysłaliśmy na podany adres email.<br><br>Skontaktujemy się z Tobą<br>w ciągu 24 godzin roboczych.</p>
+    <div class="success-id" id="orderId">ID: MP-000000</div>
+    <br>
+    <button class="close-btn" onclick="closeSuccess()">ZAMKNIJ</button>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
