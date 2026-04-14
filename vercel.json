@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://WSTAW-SWOJ-URL.railway.app/api/:path*"
+    }
+  ]
+}
